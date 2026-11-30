@@ -1,8 +1,8 @@
-import init from "/assets/public/ibadah-5e8a6b17da58.js";
+import init from "/assets/protected/ibadah-fa1ecf4c2bda.js";
 const loading = document.getElementById("loading");
 const failed = document.getElementById("failed");
 try {
-  await init({ module_or_path: "/assets/public/ibadah-44dbf9e351e3.wasm" });
+  await init({ module_or_path: "/assets/protected/ibadah-6d091cb531b5.wasm" });
   loading.remove();
 } catch (error) {
   console.error(error);

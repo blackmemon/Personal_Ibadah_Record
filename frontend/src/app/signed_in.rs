@@ -30,6 +30,8 @@ use crate::theme::{styled, IconName, Scale, TextStyle};
 
 pub const WARNING_SECS: i64 = 60;
 const REFRESH_EVERY_MS: i64 = 5 * 60 * 1000;
+const DEFAULT_TICK_MS: u32 = 5_000;
+const COUNTDOWN_TICK_MS: u32 = 1_000;
 
 #[derive(Debug, Clone)]
 pub struct Boot {
@@ -132,8 +134,16 @@ fn boot(api: Api) -> Task<Message> {
     )
 }
 
-fn tick() -> Task<Message> {
-    Task::perform(browser::sleep(1000), |_| Message::Tick)
+fn tick(delay_ms: u32) -> Task<Message> {
+    Task::perform(browser::sleep(delay_ms), |_| Message::Tick)
+}
+
+fn poll_delay_ms(remaining_secs: i64) -> u32 {
+    if remaining_secs <= WARNING_SECS {
+        COUNTDOWN_TICK_MS
+    } else {
+        ((remaining_secs - WARNING_SECS) * 1_000).min(i64::from(DEFAULT_TICK_MS)) as u32
+    }
 }
 
 impl App {
@@ -143,7 +153,7 @@ impl App {
             App { phase: Phase::Loading },
             Task::batch([
                 boot(api),
-                tick(),
+                tick(DEFAULT_TICK_MS),
                 Task::perform(
                     async {
                         browser::sleep(500).await;
@@ -180,6 +190,7 @@ impl App {
                 self.phase = Phase::Loading;
                 boot(Api::new(browser::origin()))
             }
+            (Phase::Loading, Message::Tick) => tick(DEFAULT_TICK_MS),
             (Phase::Ready(r), m) => r.update(m),
             _ => Task::none(),
         }
@@ -356,6 +367,17 @@ impl Ready {
         self.session.idle_timeout_secs as i64 - (browser::now_millis() - self.last_activity_ms) / 1000
     }
 
+    fn next_tick_delay_ms(&self) -> u32 {
+        let mut delay = poll_delay_ms(self.idle_remaining_secs());
+        if self.activity {
+            let until_refresh = REFRESH_EVERY_MS - (browser::now_millis() - self.last_touch_ms);
+            if until_refresh > 0 {
+                delay = delay.min(until_refresh.min(i64::from(delay)) as u32);
+            }
+        }
+        delay
+    }
+
     pub fn update(&mut self, message: Message) -> Task<Message> {
         self.sync_overlay();
         let (api, session, settings) = self.env_parts();
@@ -375,7 +397,7 @@ impl Ready {
             },
             Message::Input(i) => return self.input(i),
             Message::Tick => {
-                let mut tasks = vec![tick()];
+                let mut tasks = vec![tick(self.next_tick_delay_ms())];
                 let path = browser::path();
                 let now_route = Route::from_path(&path);
                 if now_route.path() != self.route.path() && path.trim_end_matches('/') != self.route.path() {
@@ -709,5 +731,12 @@ mod tests {
     fn the_idle_warning_counts_down_from_the_session_setting() {
         let r = ready(Role::Member);
         assert!(r.idle_remaining_secs() > 1190 && r.idle_remaining_secs() <= 1200);
+    }
+
+    #[test]
+    fn polling_slows_down_until_the_idle_warning_then_keeps_its_countdown_fresh() {
+        assert_eq!(poll_delay_ms(1200), DEFAULT_TICK_MS);
+        assert_eq!(poll_delay_ms(WARNING_SECS + 2), 2_000);
+        assert_eq!(poll_delay_ms(WARNING_SECS), COUNTDOWN_TICK_MS);
     }
 }

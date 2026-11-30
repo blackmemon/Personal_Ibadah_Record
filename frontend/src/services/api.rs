@@ -54,6 +54,7 @@ pub type ApiResult<T> = Result<T, Failure>;
 pub struct Api {
     base: String,
     csrf: Option<String>,
+    client: reqwest::Client,
 }
 
 /// Extra request headers for versioned and idempotent calls.
@@ -87,7 +88,7 @@ pub struct Raw {
 
 impl Api {
     pub fn new(base: String) -> Api {
-        Api { base, csrf: None }
+        Api { base, csrf: None, client: reqwest::Client::new() }
     }
 
     pub fn with_csrf(&self, token: &str) -> Api {
@@ -96,7 +97,7 @@ impl Api {
 
     async fn once(&self, method: &Method, path: &str, body: &Option<(&'static str, Vec<u8>)>, opts: &Opts) -> ApiResult<Raw> {
         let url = format!("{}/api/v1{}{}", self.base, path, opts.query.as_ref().map(|q| format!("?{q}")).unwrap_or_default());
-        let mut req = reqwest::Client::new().request(method.clone(), url);
+        let mut req = self.client.request(method.clone(), url);
         if *method != Method::GET {
             if let Some(t) = &self.csrf {
                 req = req.header("x-csrf-token", t);

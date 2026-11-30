@@ -1,13 +1,13 @@
 {
   "manifest.json": { "bytes": 2, "brotli_bytes": 0 },
-  "protected/assets/ibadah-492a69aed4ba.js": { "bytes": 64851, "brotli_bytes": 8863 },
-  "protected/assets/ibadah-a2cf7b8904a2.wasm": { "bytes": 10125199, "brotli_bytes": 1756955 },
+  "protected/assets/ibadah-6d091cb531b5.wasm": { "bytes": 5860212, "brotli_bytes": 1641152 },
+  "protected/assets/ibadah-fa1ecf4c2bda.js": { "bytes": 64923, "brotli_bytes": 8854 },
+  "protected/assets/loader-3258a028339c.js": { "bytes": 363, "brotli_bytes": 174 },
   "protected/assets/loader-a17fa8adbd41.css": { "bytes": 153, "brotli_bytes": 98 },
-  "protected/assets/loader-cb837a8a2675.js": { "bytes": 363, "brotli_bytes": 174 },
   "protected/index.html": { "bytes": 801, "brotli_bytes": 0 },
-  "public/assets/ibadah-44dbf9e351e3.wasm": { "bytes": 7685544, "brotli_bytes": 1540337 },
-  "public/assets/ibadah-5e8a6b17da58.js": { "bytes": 60872, "brotli_bytes": 8437 },
-  "public/assets/loader-601646682adc.js": { "bytes": 357, "brotli_bytes": 174 },
+  "public/assets/ibadah-15b2594988d8.wasm": { "bytes": 4857367, "brotli_bytes": 1443832 },
+  "public/assets/ibadah-31884fb3967e.js": { "bytes": 60944, "brotli_bytes": 8459 },
+  "public/assets/loader-620e3514896f.js": { "bytes": 357, "brotli_bytes": 169 },
   "public/assets/loader-a17fa8adbd41.css": { "bytes": 153, "brotli_bytes": 98 },
   "public/index.html": { "bytes": 792, "brotli_bytes": 0 }
 }
