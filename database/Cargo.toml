@@ -1,0 +1,17 @@
+[package]
+name = "database"
+description = "Turso / libSQL access: opening the file, migrations, one error type"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+configs = { path = "../configs" }
+libsql = { version = "0.10", default-features = false, features = ["core"] }
+chrono = { workspace = true, features = ["clock"] }
+tracing = "0.1"
+tokio = { version = "1", features = ["rt", "macros"] }
+
+[[bin]]
+name = "migrate"
+path = "src/bin/migrate.rs"

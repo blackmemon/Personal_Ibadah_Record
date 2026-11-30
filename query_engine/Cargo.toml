@@ -1,0 +1,19 @@
+[package]
+name = "query_engine"
+description = "The Universal Data Query Engine: one engine for every module"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shared = { path = "../shared" }
+database = { path = "../database" }
+auth = { path = "../auth" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+base64 = "0.22"
+csv = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }

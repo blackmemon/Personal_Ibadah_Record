@@ -1,0 +1,6 @@
+[package]
+name = "configs"
+description = "Typed settings loaded per environment"
+version.workspace = true
+edition.workspace = true
+license.workspace = true

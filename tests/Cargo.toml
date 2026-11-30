@@ -1,0 +1,71 @@
+[package]
+name = "tests"
+description = "Tests only: one [[test]] per domain or category"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[dev-dependencies]
+configs = { path = "../configs" }
+database = { path = "../database" }
+shared = { path = "../shared" }
+auth = { path = "../auth" }
+backend = { path = "../backend" }
+query_engine = { path = "../query_engine" }
+analytics = { path = "../analytics" }
+gateway = { path = "../gateway" }
+worker = { path = "../worker" }
+reqwest = { version = "0.12", default-features = false, features = ["json", "blocking"] }
+headless_chrome = "1"
+png = "0.17"
+bytes = "1"
+serde_json.workspace = true
+chrono = { workspace = true, features = ["clock"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+totp-rs = { version = "5", features = ["gen_secret", "otpauth"] }
+
+[[test]]
+name = "query_engine"
+path = "query_engine/main.rs"
+
+[[test]]
+name = "authorization"
+path = "authorization/main.rs"
+
+[[test]]
+name = "security"
+path = "security/main.rs"
+
+[[test]]
+name = "concurrency"
+path = "concurrency/main.rs"
+
+[[test]]
+name = "jobs"
+path = "jobs/main.rs"
+
+[[test]]
+name = "services"
+path = "services/main.rs"
+
+[[test]]
+name = "fault"
+path = "fault/main.rs"
+
+[[test]]
+name = "drills"
+path = "drills/main.rs"
+
+[[test]]
+name = "contract"
+path = "contract/main.rs"
+
+[[test]]
+name = "live"
+path = "live/main.rs"
+
+[[test]]
+name = "e2e"
+path = "e2e/main.rs"

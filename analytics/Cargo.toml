@@ -1,0 +1,10 @@
+[package]
+name = "analytics"
+description = "Dashboard and sadaqah analytics over rows the query engine fetched"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shared = { path = "../shared" }
+chrono.workspace = true

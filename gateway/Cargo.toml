@@ -1,0 +1,25 @@
+[package]
+name = "gateway"
+description = "Browser-to-server transport: hyper, route table, sessions, CSRF, problem+json, static assets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+configs = { path = "../configs" }
+auth = { path = "../auth" }
+backend = { path = "../backend" }
+shared = { path = "../shared" }
+serde.workspace = true
+serde_json.workspace = true
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "fs", "signal"] }
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+bytes = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[[bin]]
+name = "gateway"
+path = "src/main.rs"

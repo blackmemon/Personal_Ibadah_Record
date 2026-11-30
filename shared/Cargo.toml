@@ -1,0 +1,11 @@
+[package]
+name = "shared"
+description = "Contracts and small pure helpers used by both the Iced frontend and the Rust backend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
